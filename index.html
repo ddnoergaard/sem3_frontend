@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parking zealand</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.js"></script>
+    <link href="NavBar.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header id="logo-header">
+        <img src="logo.png" alt="ZpotOn logo" id="logo-img" />
+      </header>
+
+      <nav-bar></nav-bar>
+
+      <main>
+        <div id="hero-container">
+          <div id="hc-c-left">
+            <h2>P-plads overview</h2>
+            <div id="overview-scetch">
+              <div class="spot" :class="spotBColor">Spot B</div>
+              <div class="spot" :class="spotAColor">Spot A</div>
+              <div class="spot road">Vej</div>
+              <div class="spot" :class="spotCColor">Spot C</div>
+              <div class="spot">Zealand</div>
+              <div class="spot road">Vej</div>
+              <div class="spot">Zealand Zoo</div>
+              <div class="spot" :class="spotDColor">Spot D</div>
+              <div class="spot road">Vej</div>
+            </div>
+          </div>
+
+          <div id="hc-c-right">
+            <div id="anbefalet-container">
+              <h2>Anbefalet parkeringsplads</h2>
+              <p id="anbefalet-p">
+                {{ recommendedParking?.zone.toUpperCase() }}
+              </p>
+            </div>
+
+            <div id="table-container">
+              <h2>Table overview</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parkerings plads</th>
+                    <th>Procent available</th>
+                    <th>Ledige pladser</th>
+                    <th>Komplet antal pladser</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="p in parkeringspladser" :key="p.id">
+                    <td>{{ p.zone }}</td>
+                    <td>
+                      {{ Math.round((p.availableSpots / p.capacity) * 100) }}%
+                    </td>
+                    <td>{{ p.availableSpots }}</td>
+                    <td>{{ p.capacity }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+      app.mount("#app");
+    </script>
+  </body>
+</html>

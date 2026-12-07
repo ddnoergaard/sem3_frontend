@@ -1,0 +1,12 @@
+addReviewers: true
+addAssignees: false
+
+reviewers:
+  - Luxsuss
+  - Lammiebammi
+  - ddnoergaard
+  - myumur
+  - TheOneTrueBear
+  - FishHerring
+
+numberOfReviewers: 1

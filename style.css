@@ -1,0 +1,217 @@
+/* ---------- ZpotOn tema ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root {
+  --yellow: #fdf27f; /* logoets gule */
+  --black: #111111; /* logoets sorte */
+  --white: #ffffff;
+  --grey: #f6f6f2;
+  --muted: #6b6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  background: var(--yellow);
+  color: var(--black);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------- Layout ---------- */
+#hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90dvh;
+  width: 100%;
+}
+
+#hc-c-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 90dvh;
+  padding: 10dvh 5dvw;
+  gap: 1rem;
+}
+
+/* ---------- P-plads overview ---------- */
+#overview-scetch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--white);
+  border: 3px solid var(--black);
+  border-radius: 18px;
+}
+
+.spot {
+  height: 100%;
+  width: 100%;
+  min-height: 80px;
+  content: "";
+  color: var(--white);
+  background: var(--black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.spot.road {
+  background: var(--grey);
+  color: var(--muted);
+  font-weight: 500;
+  border: 2px dashed #c9c9c2;
+}
+
+/* ---------- Højre side ---------- */
+#hc-c-right {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 90dvh;
+  padding-top: 10%;
+  border-left: 3px solid var(--black);
+  align-items: center;
+  justify-content: start;
+  gap: 2rem;
+}
+
+/* ---------- Anbefalet parkeringsplads ---------- */
+#anbefalet-container {
+  display: flex;
+  flex-direction: column;
+  height: 50%;
+  width: 80%;
+  place-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--black);
+  color: var(--yellow);
+  border-radius: 18px;
+}
+
+#anbefalet-p {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  min-width: 96px;
+  padding: 0.5rem 1.5rem;
+  text-align: center;
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 18px;
+}
+
+/* ---------- Tabel ---------- */
+#table-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+table {
+  place-self: center;
+  width: 80%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 3px solid var(--black);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+thead > tr {
+  gap: 1rem;
+}
+
+thead th {
+  background: var(--black);
+  color: var(--yellow);
+  font-weight: 600;
+  padding: 0.75rem;
+}
+
+tr {
+  height: auto;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e6e6e0;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--yellow);
+}
+
+tbody td:first-child {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 800px) {
+  #hero-container {
+    grid-template-columns: 1fr;
+  }
+
+  #hc-c-right {
+    border-left: none;
+    border-top: 3px solid var(--black);
+    padding-top: 2rem;
+  }
+
+  table,
+  #anbefalet-container {
+    width: 95%;
+  }
+}
+
+/* ---------- Logo ---------- */
+#logo-header {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0 0.5rem;
+}
+
+#logo-img {
+  height: 100px;
+  width: auto;
+}
+
+/* ---------- Logo ---------- */
+.green {
+  background: #2e7d4f;
+}
+.yellow {
+  background: #f2a71b;
+}
+.red {
+  background: #c8412f;
+}
