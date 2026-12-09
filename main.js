@@ -1,3 +1,5 @@
+import NavBar from "./Components/NavBar.js";
+
 const baseURL =
   "https://sem3-backend-ghgzb0d0cec4hwfx.norwayeast-01.azurewebsites.net/api/ParkingSpot";
 
@@ -23,7 +25,7 @@ const app = Vue.createApp({
     async getAllParkingSpots() {
       try {
         const response = await axios.get(baseURL);
-
+        console.log("test");
         this.parkeringspladser = response.data;
         this.calculateSpotColor();
       } catch (ex) {
@@ -95,3 +97,6 @@ const app = Vue.createApp({
     },
   },
 });
+
+app.component("nav-bar", NavBar);
+app.mount("#app");

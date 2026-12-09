@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parkering Zealand - Statistik</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.js"></script>
+    <link href="NavBar.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header id="logo-header">
+        <nav-bar></nav-bar>
+      </header>
+      <main id="stats-page">
+        <h1>Parkeringsstatistik</h1>
+
+        <section id="stats-cards" aria-label="Bilstatistik">
+          <article class="stats-card">
+            <h2>Biler registreret</h2>
+            <p>{{ cars.length }}</p>
+          </article>
+          <article class="stats-card">
+            <h2>Mest populære mærke</h2>
+            <p>{{ popularMake }}</p>
+          </article>
+          <article class="stats-card">
+            <h2>Mest populære model</h2>
+            <p>{{ popularModel }}</p>
+          </article>
+          <article class="stats-card">
+            <h2>Aktive parkeringer</h2>
+            <p>{{ activeSessions }}</p>
+          </article>
+        </section>
+
+        <section id="stats-table-container">
+          <h2>Alle bilregistreringer</h2>
+          <div class="stats-filters">
+            <label>
+              Nummerplade
+              <input
+                v-model.trim="searchLicensePlate"
+                type="search"
+                placeholder="Søg efter nummerplade"
+              />
+            </label>
+            <label>
+              Mærke
+              <input
+                v-model.trim="searchMake"
+                type="search"
+                placeholder="Søg efter mærke"
+              />
+            </label>
+            <label>
+              Model
+              <input
+                v-model.trim="searchModel"
+                type="search"
+                placeholder="Søg efter model"
+              />
+            </label>
+          </div>
+          <p class="stats-record-count">
+            Viser {{ filteredCars.length }} af {{ cars.length }} registreringer
+          </p>
+          <div class="stats-table-scroll">
+            <table id="stats-table">
+              <thead>
+                <tr>
+                  <th v-for="field in carFields" :key="field">
+                    {{ formatField(field) }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="car in filteredCars" :key="car.id">
+                  <td v-for="field in carFields" :key="field">
+                    {{ formatCell(car[field], field) }}
+                  </td>
+                </tr>
+                <tr v-if="filteredCars.length === 0">
+                  <td colspan="100%">
+                    {{ cars.length === 0 ? "Ingen bilregistreringer fundet." : "Ingen matchende registreringer." }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="stats.js"></script>
+  </body>
+</html>
